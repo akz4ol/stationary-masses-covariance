@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these formal proofs or verification scripts, please cite this software release."
+type: software
+title: "Stationary masses and arithmetic exceptions for a three-state covariance optimum — Lean 4 verification artifact"
+authors:
+  - family-names: Kumar
+    given-names: Anup
+version: "1.0.0"
+date-released: "2026-12-29"
+doi: "10.5281/zenodo.25707120"
+repository-code: "https://github.com/akz4ol/stationary-masses-covariance"
+license: MIT
+keywords:
+  - Lean 4
+  - reversible Markov chains
+  - algebraic degree
+  - Galois groups
+  - rational points

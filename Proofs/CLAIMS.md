@@ -1,0 +1,44 @@
+# Reading the formal results alongside the paper
+
+Use Claims.lean to locate the names below. Its log prints complete statements including all hypotheses. The section numbers follow the manuscript. In the table, R means PhyLean.Reversible, G means GenericSeven, T means TraceSeven. A row can use several declarations. No assertion is made that Lean has checked a translation of the English text.
+
+## Inputs and conclusions
+
+The object R has a strictly positive probability vector π, a nonnegative stochastic matrix P and detailed balance. R.H is the paper's joint law A with entries πᵢPᵢⱼ. Conversely the joint law determines P by row division. The paper uses A for the matrix and L for the loss. R.Valid uses the same weak inequality with the sides reversed, quantified over all strictly positive real vectors. R.RationalJoint requires rational entries of H. R.DegreeAtMost requires algebraicity as well as a bound on the minimal polynomial degree. The weaker condition of polynomial degree alone would also hold for a transcendental input whose Lean minpoly is zero.
+
+| Paper | Formal check | Interpretation |
+|---|---|---|
+| §1 definitions | Reversible.lean, OpenRegion.lean, Lower.lean | PositiveRegion.law reconstructs the diagonal and off-diagonal in the order a,b,l,m,n. The extra positivity conditions on the means follow from full support. The strict product inequality follows from strict Cauchy–Schwarz for the nonconstant test vector. |
+| Theorem 1 | R.universal_degree, R.half_degree, LowRad.sharp | The witness is the greatest valid coefficient. The radical extension is in ℂ after coercion of the real witness. The theorem asserts an upper bound, not attainment of degree four on every slice. |
+| Theorem 2 | FixedMass.fixedChart, fixedDegree, geometric, valueGroup | K is algebraically closed of characteristic zero. The three centered coordinates are independent indeterminates. FixedMass.Mass asks for sum one, nonzero masses and pair sums, and twice each mass different from one. Positive masses off the indicated locus satisfy these hypotheses. The translation by ab, ac, bc is invertible. The field equality includes a nonzero denominator. |
+| Theorem 3 | HalfMass.globalSharp, localSharp | The same constant and threshold work for the lower count below five and the upper count below seven, with the inclusion in between. An arbitrary open neighborhood is intersected with the original region. Constants may depend on it. |
+| Point count | HeightCount.mem_points, enter, hypersurface, HalfMass.DegreeBelow, exceptions, localExceptions | The union of grids is a finset. All five coordinates are in (0,1) in the region. An input appears on a grid precisely when the least common denominator divides the grid denominator. No multiplicity is retained. The degree predicate includes IsAlgebraic and the genuine optimum. |
+| Interior hypothesis | PositiveRegion.joint, coords, low, interior, isOpen_region, AuditScope.inside | The strict test gives q below −1 and excludes the tangent and face branches. The inequality on entries supplies the negative vector (1,−1,0). |
+
+Three theorems proved in Claims.lean connect the notation directly to the source. Article.regionIff removes the redundant positivity and strict mean hypotheses in the formal region. Article.heightIff identifies membership in the rational grid union with existence of an integer common denominator from 1 to H. Article.positiveMass transports real positivity, normalization and the exclusion of one half to the algebraic mass predicate over ℂ.
+
+## Mathematical steps
+
+| Passage | Lean checks and limits |
+|---|---|
+| §2 definite and singular cases | R.sharp, singular_sharp, rational_positive, harmonic_identity, loss_nonneg, constant_of_loss. The positive formula uses the inverse diagonal of H. |
+| Lemma 4 | R.feasible_compact, minimum, loss_lift, approximate, negative_sharp. The program computes the nonpositive branch. Indefiniteness supplies strict negativity. |
+| §2 endpoints | R.root_formula, tangent_case, nontrivial_tangent_degree and rational_face. The tangent lemma excludes the eigenvalue 1, automatically excluded for a negative minimum. |
+| §2 critical equation | R.interior_witness, critical_of_equal, score_gradient, score_moments, score_relations, three_identities, three_eliminate, septic_critical, septic_formula and projective_cover. R.critical_quotient and G.link give the cross-multiplied equation before division. The distinct-entry argument supplies nonvanishing on the relevant branch. |
+| Lemma 5 | R.septic_zero_iff and chart_zero_iff handle actual real chains including half mass. FixedMass.rank treats the algebraic net off half mass. The paper also gives a direct complex polarization proof for half mass. |
+| Proposition 6 | StationaryBase.support is the homogeneous iff for every nonzero centered triple with nonzero masses and pair sums. HalfMass.cubic, diff1, diff2, exactCubic and residual handle the local order. All three possible roots lie in the chart since the first coordinate is nonzero. The order is common to the family, and some individual members may vanish to higher order. |
+| §3 passage to the optimizer | R.half_slope, half_interior and half_candidate, including the omitted rational direction. G.six and repeated control numerator and denominator degrees and the test at 1. |
+| §4 geometric argument | FixedMass.noBase, rank, full, basis, scale, linearNet and fixedChart supply the net. Sectional.recover, simpleTangent and buildLine and SevenPencil.lineS7 give the independent proof. The appeal to sectional monodromy and the normalization discussion are a classical alternative. |
+| §5 generic and restricted equations | T.symmetricLift, rootsSub, size, planeGroup, planeIrred, sliceIrred. The slab argument requires n different from bc and nonzero scaling. The subset sizes used are 1,2,3. The ordered-root argument in prose is not needed for the fixed-slice proof. |
+| §5 reduction and counting | HalfMass.recoverDegree, reduce, imageUnion, stableSet, orbitSize and openBound, then T.traceBound. These reduce degree loss to the three simple-root tests and a polynomial exceptional set. The short appeal to a thin-set theorem is replaced in Lean by the appendix argument. |
+| §5 lower bound and example | HalfMass.lower, localTheta and septicLower. The injection uses coprime pairs instead of the displayed Möbius asymptotic. AuditScope.inside, scaling and rationalOptimum, together with R.swap_formula, check the center and its exact value. |
+| Appendix, integral surfaces | T.integralCover, gridRoot, rootSize, heights, slicesSize, sumGrid, totalBound and surfaces. HeightDet.surfaceLoss, truncated, surfaceBound, planeCost and smoothCount check the determinant savings and high-degree components. |
+| Appendix, conics and paths | NormCount.count, uniform, fitSix, Form.liftNorm, curveBound, exceptionalShape, Form.split and Form.path. Lean allows height n^133 in fitSix. The smaller minor estimate in the text follows directly from rank at most five. T.specialReduction and arcReduction account for degeneracies. |
+| Appendix, residual paths | HeightDet.LiftWeight.wtBudget, rectMod, pathCount and T.denseReduction. T.scaledObstruction and DenseSlice.support use simplicity of the selected factor, not simplicity of every subset sum along a specialized path. |
+| Appendix, lines | T.dropCount, lineHit, triage, curveReduction and Contact.planeReduction. T.Lattice.planeCount, incidences, atNormal, cloudBound and sharpOfUniform give the incidence count. |
+| Appendix, uniform bound | T.Projective.Chart.rank, Chart.outside, nonzeroCut, sizeCut, onCut, sparseChart, monRelation, approxGraph, projectDet, primeBound, fromEquation, fromSparse, chartCount, adaptSeven, Rows.bound and uniform. The formal cubic estimate for the number of primitive representatives suffices without the stronger Walsh bound. |
+| Proposition 7 | T.paraPrimitive, paraSquare, paraNecessary and T.Contact.through, tagUnique, codeBound, arcBound, oneAxis, sliceBound, guardExists, descent, safeSlope, goodSlice, parabolaBound. The formal count uses codes of parabolas and bounds grid points, not parametrizations. Distinct parametrizations can describe the same curve. T.Check.verified, sampleWitness and boundaryNonzero certify the obstruction. The direct product of unscaled determinants in Python supplies an independent normalization check. |
+
+## Boundaries of the audit
+
+The English arguments for classical facts, citations, the alternative thin-set proof, the Walsh comparison and the explicit Möbius leading term are not theorem statements in this distribution. The endpoints of those arguments used in the three main results are established independently in Lean. The formal estimate is for degree exceptions in the stated region. It gives no general estimate of the same strength for all smaller Galois groups or for nonzero square discriminants.

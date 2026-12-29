@@ -1,0 +1,6 @@
+.lake/
+Proofs/verification*/
+__pycache__/
+*.olean
+*.ilean
+.DS_Store
