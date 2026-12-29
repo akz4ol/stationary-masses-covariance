@@ -1,5 +1,7 @@
 # Three-state covariance in Lean 4
 
+**[Read the preprint (PDF)](preprint.pdf)** · [Verification archive on Zenodo](https://doi.org/10.5281/zenodo.25707120)
+
 **Anup Kumar** · [ORCID 0009-0006-0409-2784](https://orcid.org/0009-0006-0409-2784) · [Cite the software](https://doi.org/10.5281/zenodo.25707120) · [Proof guide](Proofs/CLAIMS.md) · [Research questions](RESEARCH_QUESTIONS.md) · [Contribute](CONTRIBUTING.md)
 
 How far below zero can the covariance of successive observations fall? For a stationary reversible three-state Markov chain and a positive observable $f$, let $\mu=E f$ and $h=1/E(1/f)$. We study the largest $q$ for which
@@ -20,7 +22,7 @@ Take stationary masses $(1/4,1/4,1/2)$. With probability 0.99 swap the first two
 | What happens for generic critical values at fixed positive masses away from one half? | `FixedMass.valueGroup` identifies the direction and value fields and the symmetric group on seven letters. This concerns a function field. |
 | How frequent are degree drops for actual optima? | `HalfMass.globalSharp` and `HalfMass.localSharp` bound the counts below degrees five and seven by matching orders of growth in the specified region, using least common denominator height. |
 
-The [concordance](Proofs/CLAIMS.md) explains the hypotheses and scope. The software release contains the formal sources, scripts and reference output. The research manuscript is separate.
+The [concordance](Proofs/CLAIMS.md) explains the hypotheses and scope. The software release contains the formal sources, scripts and reference output.
 
 ## Verify
 
@@ -52,3 +54,9 @@ Kumar, Anup (2026). *Stationary masses and arithmetic exceptions for a three-sta
 The Zenodo ZIP contains the `Proofs/` tree at tag `v1.0.0`. Its SHA-256 is `9171ba93063ae804f724e9f03e4734652e5319adc9f05b69742e0d50865d6f88`. GitHub-generated source archives also include the repository documentation and have different checksums.
 
 [MIT License](LICENSE). Upstream dependencies are installed separately under their own licenses. ChatGPT and Codex assisted with developing and revising proofs, verification scripts and documentation.
+
+## Citing the preprint
+
+Kumar, Anup (2026). *[Stationary masses and arithmetic exceptions for a three-state covariance optimum](preprint.pdf)*. Preprint.
+
+The DOI above identifies the verification software. The MIT license covers the code. The manuscript is © 2026 Anup Kumar and is available to read without a separate reuse license.
