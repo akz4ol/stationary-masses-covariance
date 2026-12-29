@@ -1,6 +1,6 @@
 # Three-state covariance in Lean 4
 
-**Anup Kumar** · [Cite the software](https://doi.org/10.5281/zenodo.25707120) · [Proof guide](Proofs/CLAIMS.md) · [Research questions](RESEARCH_QUESTIONS.md) · [Contribute](CONTRIBUTING.md)
+**Anup Kumar** · [ORCID 0009-0006-0409-2784](https://orcid.org/0009-0006-0409-2784) · [Cite the software](https://doi.org/10.5281/zenodo.25707120) · [Proof guide](Proofs/CLAIMS.md) · [Research questions](RESEARCH_QUESTIONS.md) · [Contribute](CONTRIBUTING.md)
 
 How far below zero can the covariance of successive observations fall? For a stationary reversible three-state Markov chain and a positive observable $f$, let $\mu=E f$ and $h=1/E(1/f)$. We study the largest $q$ for which
 
