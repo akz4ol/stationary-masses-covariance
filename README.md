@@ -1,8 +1,8 @@
 # Three-state covariance in Lean 4
 
-**[Read the preprint (PDF)](preprint.pdf)** · [Verification archive on Zenodo](https://doi.org/10.5281/zenodo.25707120)
+**[Read the preprint (PDF)](preprint.pdf)** · [Preprint DOI](https://doi.org/10.5281/zenodo.25763507) · [Verification archive on Zenodo](https://doi.org/10.5281/zenodo.25707120)
 
-**Anup Kumar** · [ORCID 0009-0006-0409-2784](https://orcid.org/0009-0006-0409-2784) · [Cite the software](https://doi.org/10.5281/zenodo.25707120) · [Proof guide](Proofs/CLAIMS.md) · [Research questions](RESEARCH_QUESTIONS.md) · [Contribute](CONTRIBUTING.md)
+**Anup Kumar** · [ORCID 0009-0006-0409-2784](https://orcid.org/0009-0006-0409-2784) · [Google Scholar](https://scholar.google.com/citations?user=2La1zGoAAAAJ) · [Cite the software](https://doi.org/10.5281/zenodo.25707120) · [Proof guide](Proofs/CLAIMS.md) · [Research questions](RESEARCH_QUESTIONS.md) · [Contribute](CONTRIBUTING.md)
 
 How far below zero can the covariance of successive observations fall? For a stationary reversible three-state Markov chain and a positive observable $f$, let $\mu=E f$ and $h=1/E(1/f)$. We study the largest $q$ for which
 
@@ -57,6 +57,6 @@ The Zenodo ZIP contains the `Proofs/` tree at tag `v1.0.0`. Its SHA-256 is `9171
 
 ## Citing the preprint
 
-Kumar, Anup (2026). *[Stationary masses and arithmetic exceptions for a three-state covariance optimum](preprint.pdf)*. Preprint.
+Kumar, Anup (2026). *[Stationary masses and arithmetic exceptions for a three-state covariance optimum](preprint.pdf)*. Zenodo preprint. [doi:10.5281/zenodo.25763507](https://doi.org/10.5281/zenodo.25763507).
 
-The DOI above identifies the verification software. The MIT license covers the code. The manuscript is © 2026 Anup Kumar and is available to read without a separate reuse license.
+The manuscript is © 2026 Anup Kumar, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [verification software](https://doi.org/10.5281/zenodo.25707120) has its own DOI and remains [MIT-licensed](LICENSE).
